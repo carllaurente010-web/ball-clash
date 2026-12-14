@@ -393,16 +393,40 @@ const NH=[
  t:'SENBONZAKURA',p:{reduce:.15,crit:.12},ult:['SENBONZAKURA','barrage'],vol:[34,1.4,2.6,2.4,.9,.9,'slash'],w:['sword','#ffb0d0',1,1.5,3.4,4.8],f:[['NOBLE CAPTAIN',0,'COMPOSED',1,1],['BANKAI',55,'RESOLUTE',1.35,1.25,'#ffb0d0',3],['SENKEI',25,'MAJESTIC',1.65,1.35,'#ffffff',4]],bs:'SCATTER|6|fan|slash,5,.4,3,4,1,.4,0',aw:['SENBONZAKURA|5|fan|slash,9,.6,3,4,1,.5,0','SENBONZAKURA KAGEYOSHI|volley|slash,48,1.6,2.8,3,.7,.9'],ov:['petals:#ffb0d0|blades:#ffb0d0:6','petals:#fff|blades:#fff:10|rays:#ffb0d0:12|ripple:#ffb0d0:4'],ch:'SCATTER.',cv:'swords',sty:['aura','sun'],tag:'THE NOBLE CAPTAIN',sh:'slash',cmb:'PETAL COMBO|6|rush|slash,14,.9,1.4,3,.6,.8'}
 ,{k:'joshua',n:'JOSHUA',s:'Original Heroes',
  art(c,fi){
-  const hair=fi===2?'#b46bff':fi===1?'#6ee7ff':'#101827';
-  face(c,'#e9c6aa');
-  spikes(c,hair,fi===2?13:10,fi===2?25:18,-190,10,39,.24);
-  cap(c,fi===2?'#f5f7ff':'#0c1220',-18);
-  eyes(c,5,fi===2?'#ffffff':'#6ee7ff',16,5.5);
-  line(c,-26,-4,-9,1,hair,4);line(c,26,-4,9,1,hair,4);
-  c.fillStyle='#111827';c.fillRect(-52,35,104,20);
-  line(c,-52,39,52,39,fi===2?'#ffffff':'#6ee7ff',3);
-  if(fi>0){c.strokeStyle=fi===2?'#ffffff':'#6ee7ff';c.lineWidth=3;c.beginPath();c.arc(0,0,46,0,TAU);c.stroke()}
-  if(fi===2){c.fillStyle='#ffffff';c.beginPath();c.moveTo(0,-35);c.lineTo(5,-25);c.lineTo(16,-23);c.lineTo(7,-15);c.lineTo(9,-4);c.lineTo(0,-10);c.lineTo(-9,-4);c.lineTo(-7,-15);c.lineTo(-16,-23);c.lineTo(-5,-25);c.closePath();c.fill()}
+  const hair=fi===2?'#b7a0ff':fi===1?'#69e6ee':'#182638';
+  const edge=fi===2?'#f3edff':fi===1?'#c9ffff':'#40566d';
+  const iris=fi===2?'#e7d8ff':fi===1?'#75f4ed':'#4ccfd2';
+  // Joshua's original face: angular jaw, swept fringe, split brow and teal eyes.
+  c.save();
+  c.fillStyle='#d69d7d';c.beginPath();c.ellipse(-43,2,10,15,-.12,0,TAU);c.ellipse(43,2,10,15,.12,0,TAU);c.fill();
+  c.fillStyle='#f0c7a5';c.beginPath();c.moveTo(-34,-29);c.quadraticCurveTo(-28,-48,0,-47);c.quadraticCurveTo(29,-47,35,-26);c.lineTo(31,16);c.quadraticCurveTo(27,42,0,49);c.quadraticCurveTo(-27,42,-31,16);c.closePath();c.fill();
+  const skin=c.createLinearGradient(-28,-35,30,40);skin.addColorStop(0,'#ffe0bd');skin.addColorStop(.55,'#efc29f');skin.addColorStop(1,'#c98f75');c.fillStyle=skin;c.fill();
+  c.strokeStyle='rgba(112,65,57,.55)';c.lineWidth=2;c.beginPath();c.moveTo(-28,17);c.quadraticCurveTo(-23,34,0,42);c.quadraticCurveTo(23,34,28,17);c.stroke();
+  c.fillStyle='rgba(190,102,93,.22)';c.beginPath();c.ellipse(-20,16,7,4,-.2,0,TAU);c.ellipse(20,16,7,4,.2,0,TAU);c.fill();
+  c.strokeStyle='#a96f63';c.lineWidth=2;c.beginPath();c.moveTo(1,5);c.lineTo(-2,18);c.quadraticCurveTo(2,21,7,18);c.stroke();
+  c.strokeStyle='#754b50';c.lineWidth=2.4;c.beginPath();c.moveTo(-8,30);c.quadraticCurveTo(0,34,9,29);c.stroke();
+  for(const side of [-1,1]){
+   c.save();c.translate(side*15,0);c.scale(side,1);
+   c.fillStyle='#fff4e8';c.beginPath();c.moveTo(-9,1);c.quadraticCurveTo(0,-5,10,1);c.quadraticCurveTo(1,10,-9,1);c.fill();
+   c.fillStyle=iris;c.beginPath();c.ellipse(1,2,3.8,5,0,0,TAU);c.fill();
+   c.fillStyle='#14202d';c.beginPath();c.arc(1,2,2,0,TAU);c.fill();
+   c.fillStyle='#fff';c.beginPath();c.arc(2,-.5,1.3,0,TAU);c.fill();
+   c.strokeStyle='#26303d';c.lineWidth=3.5;c.beginPath();c.moveTo(-10,-5);c.quadraticCurveTo(0,-10,11,-5);c.stroke();
+   c.restore();
+  }
+  c.strokeStyle='#8b5b55';c.lineWidth=1.5;c.beginPath();c.moveTo(-29,5);c.lineTo(-27,14);c.moveTo(29,5);c.lineTo(27,14);c.stroke();
+  // Layered side-swept hair with a unique silhouette.
+  c.fillStyle=hair;c.beginPath();c.moveTo(-38,-12);c.lineTo(-43,-34);c.lineTo(-27,-31);c.lineTo(-32,-48);c.lineTo(-10,-39);c.lineTo(-2,-54);c.lineTo(9,-39);c.lineTo(31,-48);c.lineTo(27,-29);c.lineTo(43,-25);c.lineTo(35,-4);c.lineTo(28,-13);c.lineTo(20,-22);c.lineTo(10,-12);c.lineTo(2,-25);c.lineTo(-9,-11);c.lineTo(-19,-22);c.lineTo(-29,-8);c.closePath();c.fill();
+  c.fillStyle=edge;c.globalAlpha=.8;c.beginPath();c.moveTo(-31,-34);c.lineTo(-26,-45);c.lineTo(-15,-39);c.lineTo(-23,-27);c.lineTo(-31,-20);c.closePath();c.fill();
+  c.beginPath();c.moveTo(4,-39);c.lineTo(9,-49);c.lineTo(17,-39);c.lineTo(10,-30);c.closePath();c.fill();c.globalAlpha=1;
+  c.fillStyle=fi===2?'#e8e0ff':'#172331';c.beginPath();c.moveTo(-39,-8);c.quadraticCurveTo(-31,-22,-22,-21);c.lineTo(-17,-7);c.lineTo(-27,0);c.closePath();c.fill();
+  c.fillStyle=fi===2?'#b7a0ff':'#26394d';c.beginPath();c.moveTo(17,-20);c.quadraticCurveTo(33,-24,38,-8);c.lineTo(29,1);c.lineTo(23,-8);c.closePath();c.fill();
+  c.strokeStyle=fi===2?'#ffffff':'#3b7180';c.lineWidth=2.2;c.beginPath();c.moveTo(22,20);c.lineTo(27,15);c.lineTo(29,21);c.stroke();
+  c.fillStyle='#111b2b';c.beginPath();c.moveTo(-34,43);c.lineTo(-24,35);c.lineTo(0,47);c.lineTo(24,35);c.lineTo(34,43);c.lineTo(45,57);c.lineTo(-45,57);c.closePath();c.fill();
+  c.strokeStyle=iris;c.lineWidth=3;c.beginPath();c.moveTo(-23,43);c.lineTo(-5,52);c.lineTo(13,44);c.stroke();
+  if(fi>0){c.strokeStyle=fi===2?'#e5dcff':'#8cffff';c.lineWidth=2.5;c.beginPath();c.arc(0,0,48,0,TAU);c.stroke()}
+  if(fi===2){c.strokeStyle='#f5efff';c.lineWidth=2;c.beginPath();c.moveTo(-30,-4);c.lineTo(-22,-12);c.moveTo(30,-4);c.lineTo(22,-12);c.stroke();c.fillStyle='#f5efff';c.beginPath();c.arc(0,-32,3,0,TAU);c.fill()}
+  c.restore();
  },
  t:'ECLIPSE CORE',p:{crit:.1,critMult:2.2,reduce:.08},ult:['ECLIPSE NOVA','nova'],
  w:['orb','#6ee7ff',3,1.55,4,3.4],
