@@ -692,7 +692,7 @@ const AISET={
  trickster:'touka tsukasa yor rin arima shalltear esdeath asta joshua emiya',
 };
 Object.entries(AISET).forEach(([style,list])=>list.split(/\s+/).filter(Boolean).forEach(k=>{if(F[k])AIP[k]=style}));
-Object.assign(AIP,{nanami:'counter',kakashi:'trickster',giyu:'kite',rukia:'hunter',power:'counter',albedo:'support',noelle:'kite',giorno:'support',josuke:'counter',kohaku:'chase',loid:'trickster',ram:'kite',erza:'orbit',gray:'orbit',yami:'counter',chrollo:'trickster',kurapika:'hunter',genos:'kite',garou:'chase',joshua:'trickster'});
+Object.assign(AIP,{gojo:'kite',levi:'orbit',goku:'chase',nanami:'counter',kakashi:'trickster',giyu:'kite',rukia:'hunter',power:'counter',albedo:'support',noelle:'kite',giorno:'support',josuke:'counter',kohaku:'chase',loid:'trickster',ram:'kite',erza:'orbit',gray:'orbit',yami:'counter',chrollo:'trickster',kurapika:'hunter',genos:'kite',garou:'chase',joshua:'trickster'});
 const AIPROF={chase:{range:.28,orbit:.18,turn:5.4,wiggle:.08},orbit:{range:.48,orbit:1.05,turn:4.4,wiggle:.16},kite:{range:.72,orbit:.72,turn:4.8,wiggle:.12},counter:{range:.36,orbit:.42,turn:3.6,wiggle:.06},hunter:{range:.42,orbit:.56,turn:5.8,wiggle:.1},support:{range:.58,orbit:.34,turn:3.8,wiggle:.09},trickster:{range:.52,orbit:1.25,turn:5.2,wiggle:.25}};
 function aiSteer(f,sp,dt){
  const style=AIP[f.key]||'hunter',p=AIPROF[style],foes=enemies(f);if(!foes.length)return{x:f.vx,y:f.vy};
