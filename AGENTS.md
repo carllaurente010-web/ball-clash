@@ -114,6 +114,15 @@ These project-specific rules are additional to sections 1–12 above.
 - Some shared `const` objects are mutated later. Avoid temporal-dead-zone errors: declarations used by `start()` or `resize()` must exist before those functions are first called.
 - When patching HTML/JS strings, use exact-match replacements with assertions; do not apply broad replacements that may alter unrelated code.
 
+### Original hero art and skill design (mandatory)
+- Never copy, trace, reuse, or lightly recolor another hero's face, facial layout, hairstyle silhouette, portrait, or character artwork for a new or existing original hero.
+- Every original hero must have independently drawn face art with their own recognizable facial structure, eyes, brows, nose/mouth details, hairstyle silhouette, and outfit details. Do not call another hero's complete face-art function as a shortcut.
+- Never copy another hero's skill, awakened skill, ultimate, combo finisher, animation sequence, projectile design, or signature effect and merely rename or recolor it.
+- Before designing a hero, compare their full visual design and every ability against the entire existing roster, including base heroes, custom heroes, alternate forms, awakenings, combos, overlays, and synergies.
+- Similar broad mechanics are allowed only when the implementation, timing, animation, visual language, and gameplay purpose are meaningfully distinct. If a proposed design is too similar, redesign it instead of duplicating it.
+- Preserve a hero's own face and skill identity across all forms. Transformations may evolve the design, but must not turn into another existing hero's copied face or ability kit.
+- Review the actual rendered face art at game scale and inspect the full ability behavior before calling the work complete. Syntax checks alone do not prove visual originality.
+
 ### Hero data completeness
 - Register heroes through the existing `NH` data flow into `F` and `ART` before `keys`; later registration blocks derive the remaining tables from those entries. Extend the existing data model rather than creating a parallel hero system.
 - Every new hero must receive the full treatment. An `NH` entry should include its key, display name, series, custom face art with form-aware drawing, trait, passives, ultimate, optional ultimate/volley parameters, orbiting weapon, 2–3 forms, base skill, awakened skill and ultimate, unique per-form overlays, shout, charge-up style, transformation cutscene styles, peak-form tagline, projectile shape, and named combo finisher.
