@@ -680,6 +680,34 @@ Object.assign(ABIL,{
  ace:['FIRE FIST',7,(f,en,t)=>{shoot(f,ang(f,t),2.4,9,{c:'#ff7a2a',r:BR*.55,pierce:1});t.burn=3;t.burnBy=f;t.burnT=0}],
  alucard:['BLOOD DRAIN',8,(f,en,t)=>{hit(f,t,8,'ult');f.hp=Math.min(100,f.hp+6);pop(f.x,f.y-BR*1.6,'+6 HP','#ff4a4a',13)}]
 });
+/* HERO-SPECIFIC COMBAT BEHAVIOR */
+const AIP={};
+const AISET={
+ chase:'luffy goku vegeta sukuna zoro denji kaneki shinra yuji frieza gohan toji mash okarun garou genos kohaku',
+ orbit:'gojo levi kirito asuna akame mikasa spike erza gray saber',
+ kite:'zeno itachi ainz megumin rem emilia anya makima sinon aqua senku kurapika noelle ram',
+ counter:'saitama guts thorfinn allmight darkness gilgamesh yami power josuke',
+ hunter:'naruto ichigo jinwoo igris beru byakuya mihawk law chrollo',
+ support:'albedo giorno loid',
+ trickster:'touka tsukasa yor rin arima shalltear esdeath asta joshua emiya',
+};
+Object.entries(AISET).forEach(([style,list])=>list.split(/\\s+/).filter(Boolean).forEach(k=>{if(F[k])AIP[k]=style}));
+Object.assign(AIP,{power:'counter',albedo:'support',noelle:'kite',giorno:'support',josuke:'counter',kohaku:'chase',loid:'trickster',ram:'kite',erza:'orbit',gray:'orbit',yami:'counter',chrollo:'trickster',kurapika:'hunter',genos:'kite',garou:'chase',joshua:'trickster'});
+const AIPROF={chase:{range:.28,orbit:.18,turn:5.4,wiggle:.08},orbit:{range:.48,orbit:1.05,turn:4.4,wiggle:.16},kite:{range:.72,orbit:.72,turn:4.8,wiggle:.12},counter:{range:.36,orbit:.42,turn:3.6,wiggle:.06},hunter:{range:.42,orbit:.56,turn:5.8,wiggle:.1},support:{range:.58,orbit:.34,turn:3.8,wiggle:.09},trickster:{range:.52,orbit:1.25,turn:5.2,wiggle:.25}};
+function aiSteer(f,sp,dt){
+ const style=AIP[f.key]||'hunter',p=AIPROF[style],foes=enemies(f);if(!foes.length)return{x:f.vx,y:f.vy};
+ let target=nearest(f,foes);
+ if(style==='trickster'&&foes.length>1){f.aiSwap=(f.aiSwap||0)-dt;if(f.aiSwap<=0){f.aiPick=(f.aiPick||0)+1;f.aiSwap=1.1+(f.aiPick%3)*.37}target=foes[(f.aiPick||0)%foes.length]||target}
+ if(style==='hunter'&&foes.length>1){let weak=foes[0];for(const e of foes)if(e.hp<weak.hp)weak=e;target=weak}
+ const dx=target.x-f.x,dy=target.y-f.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,h=f.key.split('').reduce((a,c)=>a+c.charCodeAt(0),0)%17/17,side=h>.5?1:-1;
+ const wave=Math.sin(time*(style==='trickster'?3.8:2.1)+h*TAU)*p.wiggle,desired=p.range*AR;let radial=clamp((d-desired)/(AR*.34),-1,1);
+ if(style==='chase'||style==='hunter')radial=Math.max(.35,radial);if(style==='kite'&&d<desired*.78)radial=-Math.max(.45,Math.abs(radial));if(style==='counter'&&d>desired*1.35)radial=.8;if(style==='support'&&d<desired*.65)radial=-.45;
+ let tx=ux*radial-uy*(p.orbit*side+wave),ty=uy*radial+ux*(p.orbit*side+wave);
+ if(style==='support'){const mates=fighters.filter(o=>o!==f&&!o.dead&&o.team===f.team);if(mates.length){let mate=mates[0];for(const o of mates)if(Math.hypot(o.x-f.x,o.y-f.y)<Math.hypot(mate.x-f.x,mate.y-f.y))mate=o;tx+=clamp((mate.x-f.x)/AR,-.45,.45)*.32;ty+=clamp((mate.y-f.y)/AR,-.45,.45)*.32}}
+ if(style==='counter'||style==='kite')for(const e of foes){const ex=f.x-e.x,ey=f.y-e.y,ed=Math.hypot(ex,ey)||1;if(ed<AR*.25){tx+=ex/ed*.65;ty+=ey/ed*.65}}
+ const cx0=CX-f.x,cy0=CY-f.y,edge=Math.hypot(cx0,cy0),limit=ARC-f.r-AR*.1;if(!MAPS[MAP].box&&edge>limit*.78){tx+=cx0/Math.max(1,edge)*1.3;ty+=cy0/Math.max(1,edge)*1.3}
+ const m=Math.hypot(tx,ty)||1;tx=tx/m*sp;ty=ty/m*sp;const turn=1-Math.exp(-p.turn*dt);return{x:f.vx+(tx-f.vx)*turn,y:f.vy+(ty-f.vy)*turn};
+}
 function castAb(f,en){const A=curSkill(f);A[2](f,en,nearest(f,en));pop(f.x,f.y-BR*2.1,A[0],TEAMS[f.team].c,12);SFX.slash();f.ab=A[1]*rnd(.9,1.1)}
 function step(dt){
  time+=dt;const L=fighters;trCheck();
@@ -705,7 +733,7 @@ function step(dt){
   if(f.stun>0){f.stun-=dt;f.vx=f.vy=0}
   else if(f.hold>0){f.hold-=dt;f.vx=f.vy=0}
   else if(f.dash>0){f.dash-=dt;if(f.dash<=0)f.dtg=null;f.gh=(f.gh||0)-dt;if(f.gh<=0&&ghosts.length<50){f.gh=.035;ghosts.push({f,x:f.x,y:f.y,t:.3,tot:.3})}const t=(f.dtg&&!f.dtg.dead)?f.dtg:nearest(f,enemies(f).length?enemies(f):[f]);if(t!==f){const a=Math.atan2(t.y-f.y,t.x-f.x);f.vx=Math.cos(a)*AR*3.8;f.vy=Math.sin(a)*AR*3.8}}
-  else{const sp=AR*1.5*(fm.sp||1)*(f.msp||1)*iceMul(f),wm=MAPS[MAP].wm||1;let m=Math.hypot(f.vx,f.vy);if(!(m>=AR*.2)){const el=enemies(f),t=el.length?nearest(f,el):null,a=t?Math.atan2(t.y-f.y,t.x-f.x):rnd(0,TAU);f.vx=Math.cos(a)*sp*.7;f.vy=Math.sin(a)*sp*.7;m=sp*.7}
+  else{const sp=AR*1.5*(fm.sp||1)*(f.msp||1)*iceMul(f),wm=MAPS[MAP].wm||1;const ai=aiSteer(f,sp,dt);f.vx=ai.x;f.vy=ai.y;let m=Math.hypot(f.vx,f.vy);if(!(m>=AR*.2)){const el=enemies(f),t=el.length?nearest(f,el):null,a=t?Math.atan2(t.y-f.y,t.x-f.x):rnd(0,TAU);f.vx=Math.cos(a)*sp*.7;f.vy=Math.sin(a)*sp*.7;m=sp*.7}
    if(wm>1){const el=enemies(f);if(el.length){const t=nearest(f,el),ta=Math.atan2(t.y-f.y,t.x-f.x),ca=Math.atan2(f.vy,f.vx);let d=ta-ca;while(d>PI)d-=TAU;while(d<-PI)d+=TAU;const na=ca+Math.max(-.9*dt,Math.min(.9*dt,d));f.vx=Math.cos(na)*m;f.vy=Math.sin(na)*m}}
    const k=1+(sp-m)/m*Math.min(1,dt*2);f.vx*=k;f.vy*=k}
   f.x+=f.vx*dt;f.y+=f.vy*dt;
