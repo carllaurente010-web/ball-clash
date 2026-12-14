@@ -391,6 +391,29 @@ const NH=[
  t:'ICE ZANPAKUTO',p:{reduce:.1,dodge:.1},ult:['SOKYOKU','stun'],w:['sword','#e8f4ff',1,1.5,3.6,4.6],f:[['SHINIGAMI',0,'COMPOSED',1,1],['SODE NO SHIRAYUKI',55,'ELEGANT',1.3,1.2,'#e8f4ff',2],['HAKKA NO TOGAME',25,'ABSOLUTE',1.6,1.3,'#ffffff',3]],bs:'TSUKISHIRO|6|fan|knife,3,.2,3,5,1,.4,0',aw:['SHIRAFUNE|6|big|knife,1.5,3,12,1','HAKKA NO TOGAME|stun|3.4'],ov:['ice:#e8f4ff:6|petals:#e8f4ff','ice:#fff:10|halo:#fff:2|ripple:#e8f4ff:4'],ch:'SOKYOKU.',cv:'runes',sty:['ice','ice'],tag:'THE MOON DANCER',sh:'knife',cmb:'ICE DANCE COMBO|6|fan|knife,4,.3,3,5,1,.4,0'},
 {k:'byakuya',n:'BYAKUYA',s:'Bleach',art(c,fi){face(c,'#f6dcc4');cap(c,'#15141f',-10);c.fillStyle='#15141f';c.fillRect(-52,-8,10,46);c.fillRect(42,-8,10,46);c.fillStyle='#eee';[-1,1].forEach(k=>{c.fillRect(k*14-5,-52,10,14)});eyes(c,8,'#555',16,4);line(c,-26,-2,-8,3,'#111',3);line(c,26,-2,8,3,'#111',3);c.fillStyle='#fff';c.fillRect(-52,36,104,16);c.fillStyle='#15141f';c.fillRect(-52,48,104,6);if(fi){c.strokeStyle='#ffb0d0';c.lineWidth=3;c.beginPath();c.arc(0,0,47,0,TAU);c.stroke()}},
  t:'SENBONZAKURA',p:{reduce:.15,crit:.12},ult:['SENBONZAKURA','barrage'],vol:[34,1.4,2.6,2.4,.9,.9,'slash'],w:['sword','#ffb0d0',1,1.5,3.4,4.8],f:[['NOBLE CAPTAIN',0,'COMPOSED',1,1],['BANKAI',55,'RESOLUTE',1.35,1.25,'#ffb0d0',3],['SENKEI',25,'MAJESTIC',1.65,1.35,'#ffffff',4]],bs:'SCATTER|6|fan|slash,5,.4,3,4,1,.4,0',aw:['SENBONZAKURA|5|fan|slash,9,.6,3,4,1,.5,0','SENBONZAKURA KAGEYOSHI|volley|slash,48,1.6,2.8,3,.7,.9'],ov:['petals:#ffb0d0|blades:#ffb0d0:6','petals:#fff|blades:#fff:10|rays:#ffb0d0:12|ripple:#ffb0d0:4'],ch:'SCATTER.',cv:'swords',sty:['aura','sun'],tag:'THE NOBLE CAPTAIN',sh:'slash',cmb:'PETAL COMBO|6|rush|slash,14,.9,1.4,3,.6,.8'}
+,{k:'joshua',n:'JOSHUA',s:'Original Heroes',
+ art(c,fi){
+  const hair=fi===2?'#b46bff':fi===1?'#6ee7ff':'#101827';
+  face(c,'#e9c6aa');
+  spikes(c,hair,fi===2?13:10,fi===2?25:18,-190,10,39,.24);
+  cap(c,fi===2?'#f5f7ff':'#0c1220',-18);
+  eyes(c,5,fi===2?'#ffffff':'#6ee7ff',16,5.5);
+  line(c,-26,-4,-9,1,hair,4);line(c,26,-4,9,1,hair,4);
+  c.fillStyle='#111827';c.fillRect(-52,35,104,20);
+  line(c,-52,39,52,39,fi===2?'#ffffff':'#6ee7ff',3);
+  if(fi>0){c.strokeStyle=fi===2?'#ffffff':'#6ee7ff';c.lineWidth=3;c.beginPath();c.arc(0,0,46,0,TAU);c.stroke()}
+  if(fi===2){c.fillStyle='#ffffff';c.beginPath();c.moveTo(0,-35);c.lineTo(5,-25);c.lineTo(16,-23);c.lineTo(7,-15);c.lineTo(9,-4);c.lineTo(0,-10);c.lineTo(-9,-4);c.lineTo(-7,-15);c.lineTo(-16,-23);c.lineTo(-5,-25);c.closePath();c.fill()}
+ },
+ t:'ECLIPSE CORE',p:{crit:.1,critMult:2.2,reduce:.08},ult:['ECLIPSE NOVA','nova'],
+ w:['orb','#6ee7ff',3,1.55,4,3.4],
+ f:[['STARGAZER',0,'CALM',1,1],['ASTRAL AWAKENING',60,'FOCUSED',1.3,1.2,'#6ee7ff',4],['ECLIPSE SOVEREIGN',25,'ABSOLUTE',1.65,1.35,'#b46bff',5]],
+ up:[.85,30],
+ bs:'ASTRAL RIFT|7|fan|star,3,.18,2.7,6,1,.42,1',
+ aw:['RIFT CASCADE|6|fan|star,5,.25,3.1,7,1,.5,1','TOTAL ECLIPSE|nova|.95,40'],
+ ov:['halo:#6ee7ff:2|orbs:#6ee7ff:#b46bff:3|eyes:#6ee7ff','halo:#ffffff:3|orbs:#6ee7ff:#ffffff:5|rays:#6ee7ff:14|ripple:#b46bff:4'],
+ ch:'OPEN THE STAR GATE!',cv:'eclipse',sty:['cosmic','cosmic'],tag:'THE ECLIPSE CORE AWAKENS',sh:'star',
+ cmb:'STARFALL COMBO|6|rush|star,16,.9,1.6,3.1,.55,.3'
+}
 ];
 NH.forEach(q=>{ART[q.k]=q.art;F[q.k]=Object.assign({name:q.n,trait:q.t,ult:q.ult,w:{t:q.w[0],c:q.w[1],n:q.w[2],d:q.w[3],s:q.w[4],dmg:q.w[5]},forms:q.f.map((x,i)=>Object.assign({n:x[0],mod:'DMG +'+Math.round((x[3]-1)*100)+'%',mood:x[2],dm:x[3],sp:x[4]},i?{at:x[1],aura:x[5],wn:x[6]}:{},x[7]?{wc:x[7]}:{}))},q.p||{})});
 const keys=Object.keys(F);
@@ -528,7 +551,7 @@ function ko(b,by){if(b.dead)return;if(by&&by!==b){by.kos=(by.kos||0)+1;ST.cnt.ko
 function nova(f,R,dmg,col){rings.push({x:f.x,y:f.y,r:0,max:R,c:col,l:1});for(const e of enemies(f)){const dx=e.x-f.x,dy=e.y-f.y,d=Math.hypot(dx,dy)||1;if(d<R+BR){hit(f,e,dmg,'ult');if(!e.dead){e.vx+=dx/d*AR*2.5;e.vy+=dy/d*AR*2.5}}}}
 function fireUlt(f){if(f.mnu&&!f.admForce){f.en=0;return}const en=enemies(f);if(!en.length)return;f.en=0;const [nm,ty,pa]=curUlt(f),P=(i,d)=>(pa&&pa[i]!==undefined&&pa[i]!=='')?pa[i]:d,col=wcol(f),tg=nearest(f,en);
  if(!ST.noUT)banner={text:nm+'!',col:TEAMS[f.team].c,l:1,who:f.d.name};SFX.ult();if(!ST.noCut&&!tf&&time-lastCut>3){cut={f,name:nm,col:TEAMS[f.team].c,t:0,dur:.95};lastCut=time}ST.cnt.ult++;f.ucnt=(f.ucnt||0)+1;mark();hype=1;SFX.cheer();for(const o of fighters)if(!o.dead&&o!==f&&o.team===f.team&&SYNM[f.key]&&SYNM[f.key].p===o.key)o.en=Math.min(100,o.en+25);flash=Math.max(flash,.25);shake=Math.max(shake,6);
- const UF={saitama:'bigfist',deku:'bigfist',gon:'bigfist',itachi:'eye',lelouch:'eye',jotaro:'clock',dio:'clock'}[f.key];if(UF)fxs.push({k:UF,x:UF==='bigfist'?tg.x:CX,y:UF==='bigfist'?tg.y:CY,t:.9,tot:.9,c:col});
+ const UF={saitama:'bigfist',deku:'bigfist',gon:'bigfist',itachi:'eye',lelouch:'eye',jotaro:'clock',dio:'clock',joshua:'joshuaEclipse'}[f.key];if(UF)fxs.push({k:UF,x:UF==='bigfist'?tg.x:UF==='joshuaEclipse'?f.x:CX,y:UF==='bigfist'?tg.y:UF==='joshuaEclipse'?f.y:CY,t:.9,tot:.9,c:col});
  if(!ST.noUT)fxs.push({k:'chant',f,t:1.4,tot:1.4,txt:CHANT[f.key]||nm,c:TEAMS[f.team].c});speak(f,CHANT[f.key]||nm);if(Q>=5)fxs.push({k:'flare',f,t:.8,tot:.8,c:col});
  charge(f,{beam:.45,giant:.45,nova:.35}[ty]||.3,col,()=>{if(f.dead||over)return;const e2=enemies(f);if(!e2.length)return;const t2=nearest(f,e2),a=Math.atan2(t2.y-f.y,t2.x-f.x);if(aimLv(f)>=2)rings.push({x:t2.x,y:t2.y,r:AR*.14,max:0,c:col,l:.7,rev:1});
   if(ty==='beam'){const c=Math.cos(a),s=Math.sin(a);beams.push({x1:f.x,y1:f.y,x2:f.x+c*AR*2.6,y2:f.y+s*AR*2.6,c:col,l:.85,w:BR*1.2*P(0,BEAMW[f.key]||1)});shake=Math.max(shake,9);SFX.crit();
@@ -1201,6 +1224,7 @@ function drawProjs(){for(const p of projs){const a=Math.atan2(p.vy,p.vx),r=Math.
  else if(s==='bolt'){cx.strokeStyle=p.c;cx.lineWidth=3;cx.lineCap='round';cx.beginPath();cx.moveTo(r*1.5,0);for(let i=1;i<=5;i++)cx.lineTo(r*1.5-i*r*.9,Math.sin(clock*40+i+p.spin)*r*.9);cx.stroke();cx.strokeStyle='#fff';cx.lineWidth=1.2;cx.stroke()}
  else if(s==='flame'){for(let i=3;i>=0;i--){cx.globalAlpha=1-i*.22;cx.fillStyle=i%2?'#ffd93b':p.c;cx.beginPath();cx.arc(-i*r*.8,Math.sin(clock*20+i)*r*.2,r*(1.15-i*.18),0,TAU);cx.fill()}}
  else if(s==='beamball'){cx.strokeStyle=p.c;cx.globalAlpha=.4;cx.lineWidth=r*1.3;cx.lineCap='round';cx.beginPath();cx.moveTo(0,0);cx.lineTo(-r*4,0);cx.stroke();cx.globalAlpha=1;const q=Math.max(4,Math.round(r*2));cx.drawImage(glow(p.c,q),-q,-q,q*2,q*2);cx.fillStyle='#fff';cx.beginPath();cx.arc(0,0,r*.55,0,TAU);cx.fill()}
+ else if(s==='star'){cx.rotate(clock*4+p.spin);cx.fillStyle=p.c;cx.strokeStyle='#ffffff';cx.lineWidth=Math.max(1,r*.16);cx.beginPath();for(let i=0;i<10;i++){const a=-PI/2+i*PI/5,d=i%2?r*.48:r*1.35;i?cx.lineTo(Math.cos(a)*d,Math.sin(a)*d):cx.moveTo(Math.cos(a)*d,Math.sin(a)*d)}cx.closePath();cx.fill();cx.stroke();cx.globalAlpha=.7;cx.beginPath();cx.arc(0,0,r*1.8,0,TAU);cx.stroke()}
  else{const q=Math.max(4,Math.round(r*1.6));cx.drawImage(glow(p.c,q),-q,-q,q*2,q*2)}
  cx.restore()}}
 function drawFx(){cx.save();cx.globalCompositeOperation='lighter';
@@ -1211,6 +1235,8 @@ function drawFx(){cx.save();cx.globalCompositeOperation='lighter';
   if(x.k==='bigfist'){const R=AR*(.15+.45*Math.min(1,k*3));cx.fillStyle=x.c;cx.beginPath();cx.arc(0,0,R,0,TAU);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=5;cx.stroke();cx.strokeStyle='rgba(0,0,0,.4)';cx.lineWidth=4;for(let i=-1;i<=1;i++){cx.beginPath();cx.moveTo(-R*.5,i*R*.35);cx.lineTo(R*.6,i*R*.35);cx.stroke()}}
   else if(x.k==='eye'){const R=AR*.55;cx.fillStyle='#d01020';cx.beginPath();cx.arc(0,0,R,0,TAU);cx.fill();cx.strokeStyle='#000';cx.lineWidth=6;cx.beginPath();cx.arc(0,0,R*.6,0,TAU);cx.stroke();cx.fillStyle='#000';cx.beginPath();cx.arc(0,0,R*.15,0,TAU);cx.fill();for(let i=0;i<3;i++){const th=clock*5+i*TAU/3;cx.beginPath();cx.arc(Math.cos(th)*R*.6,Math.sin(th)*R*.6,R*.12,0,TAU);cx.fill()}}
   else if(x.k==='clock'){const R=AR*.6;cx.strokeStyle=x.c;cx.lineWidth=6;cx.beginPath();cx.arc(0,0,R,0,TAU);cx.stroke();for(let i=0;i<12;i++){cx.beginPath();cx.moveTo(Math.cos(i*TAU/12)*R*.85,Math.sin(i*TAU/12)*R*.85);cx.lineTo(Math.cos(i*TAU/12)*R,Math.sin(i*TAU/12)*R);cx.stroke()}cx.beginPath();cx.moveTo(0,0);cx.lineTo(Math.cos(k*TAU*2)*R*.7,Math.sin(k*TAU*2)*R*.7);cx.moveTo(0,0);cx.lineTo(Math.cos(k*TAU*.3)*R*.45,Math.sin(k*TAU*.3)*R*.45);cx.stroke()}
+  else if(x.k==='joshuaRift'){const R=AR*(.12+.3*k);cx.rotate(clock*4);cx.strokeStyle=x.c;cx.lineWidth=Math.max(2,BR*.16);cx.beginPath();cx.arc(0,0,R*(1+1.8*k),0,TAU);cx.stroke();cx.strokeStyle='#ffffff';cx.lineWidth=Math.max(1.5,BR*.08);cx.beginPath();cx.arc(0,0,R*(.55+1.1*k),0,TAU);cx.stroke();for(let i=0;i<4;i++){const a=i*PI/2,d=R*(1.1+1.1*k);cx.beginPath();cx.moveTo(Math.cos(a)*d*.55,Math.sin(a)*d*.55);cx.lineTo(Math.cos(a)*d,Math.sin(a)*d);cx.stroke()}}
+  else if(x.k==='joshuaEclipse'){const R=AR*(.2+.5*k);cx.fillStyle='rgba(4,8,20,.88)';cx.beginPath();cx.arc(0,0,R*.62,0,TAU);cx.fill();cx.strokeStyle=x.c;cx.lineWidth=Math.max(3,BR*.2);cx.beginPath();cx.arc(0,0,R,clock*2,clock*2+TAU*.94);cx.stroke();cx.strokeStyle='#ffffff';cx.lineWidth=Math.max(1.5,BR*.08);cx.beginPath();cx.arc(0,0,R*.78,-clock*3,-clock*3+TAU*.78);cx.stroke();for(let i=0;i<10;i++){const a=i*TAU/10+clock*.4;cx.beginPath();cx.moveTo(Math.cos(a)*R*.72,Math.sin(a)*R*.72);cx.lineTo(Math.cos(a)*R*1.25,Math.sin(a)*R*1.25);cx.stroke()}}
   cx.restore()}
  for(const x of fxs){if(x.k!=='chant')continue;const k=1-x.t/x.tot,f=x.f;cx.save();cx.globalAlpha=Math.max(0,Math.min(1,x.t/.3,k*8));cx.textAlign='center';cx.font='900 italic '+Math.round(Math.max(13,f.r*.9))+'px Georgia,serif';cx.lineWidth=4;cx.strokeStyle='#0a0d13';const yy=f.y-f.r*2.4-k*f.r*1.2;cx.strokeText(x.txt,f.x,yy);cx.fillStyle=x.c;cx.fillText(x.txt,f.x,yy);cx.restore()}}
 /* transformations */
@@ -1371,12 +1397,19 @@ function drawCharge(c){const f=c.f,k=1-c.t/c.tot,x=f.x,y=f.y,r=f.r,kd=(CHV[f.key
  else if(kind==='runes'){cx.strokeStyle=col;cx.lineWidth=2.5;cx.globalAlpha=.85;cx.save();cx.translate(x,y+r*.3);cx.rotate(clock*3);const R2=r*(.8+1.8*k);cx.beginPath();cx.arc(0,0,R2,0,TAU);cx.stroke();starP(cx,0,0,R2,6,2);cx.restore()}
  else if(kind==='flames'){for(let i=0;i<10;i++){const ph=(clock*1.6+i*.1)%1;cx.globalAlpha=1-ph;cx.fillStyle=i%2?col:'#ffd93b';cx.beginPath();cx.arc(x+Math.sin(i*2.7)*r*(1.5-k*.8),y+r*(1.3-ph*2.6),r*(.28-ph*.15)*(.6+k),0,TAU);cx.fill()}}
  else if(kind==='fist'){const R2=r*(.6+1.2*k);cx.fillStyle=col;cx.globalAlpha=.7;cx.beginPath();cx.arc(x-r*(2.2-k*1.2),y,R2,0,TAU);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=3;cx.stroke()}
+ else if(kind==='eclipse'){const R2=r*(1.2+1.2*k);cx.save();cx.translate(x,y);cx.rotate(clock*3);cx.strokeStyle=col;cx.lineWidth=Math.max(2,r*.12);cx.globalAlpha=.9;cx.beginPath();cx.ellipse(0,0,R2,R2*.48,0,0,TAU);cx.stroke();for(let i=0;i<3;i++){const a=i*TAU/3,d=R2*(.75+.15*Math.sin(clock*4+i)),q=Math.max(4,Math.round(r*.38));cx.drawImage(glow(i===1?'#ffffff':col,q),Math.cos(a)*d-q,Math.sin(a)*d-q,q*2,q*2)}cx.restore()}
  const q=Math.max(4,Math.round(r*(.5+1.5*k)));cx.globalAlpha=.7;cx.drawImage(glow(col,q),x-q,y-q,q*2,q*2);cx.strokeStyle=col;cx.lineWidth=2;cx.globalAlpha=.6;cx.beginPath();cx.arc(x,y,r*(3.2-2.4*k),0,TAU);cx.stroke()}
 /* ---------- NEW ANIME + SERIES SECTIONS ---------- */
 const ULP={};
 const SMAP={'One Piece':['luffy','zoro','sanji','ace','shanks'],'Dragon Ball':['goku','vegeta','zeno'],'Jujutsu Kaisen':['gojo','sukuna'],'Naruto':['naruto','sasuke','itachi','madara'],'Bleach':['ichigo','aizen'],'Attack on Titan':['eren','levi'],'My Hero Academia':['deku','bakugo','todoroki'],'Demon Slayer':['tanjiro','rengoku','zenitsu','inosuke'],'Hunter x Hunter':['killua','gon','hisoka'],'JoJo':['jotaro','dio'],'One Punch Man':['saitama'],'Mob Psycho 100':['mob'],'Rurouni Kenshin':['kenshin'],'Yu Yu Hakusho':['yusuke'],'Gintama':['gintoki'],'That Time I Got Reincarnated as a Slime':['rimuru'],'Demon King Academy':['anos'],'Fullmetal Alchemist':['edward'],'Fairy Tail':['natsu'],'Black Clover':['asta'],'Code Geass':['lelouch'],'Seven Deadly Sins':['meliodas','escanor'],'Hellsing':['alucard']};
 const SERIES={};for(const s in SMAP)SMAP[s].forEach(k=>SERIES[k]=s);
 NH.forEach(q=>{SERIES[q.k]=q.s;const sk=q.bs.split('|'),fn=SKB[sk[2]],ar=pn(sk[3]||'');ABIL[q.k]=[sk[0],+sk[1],(f2,en,t)=>fn(f2,en,t,...ar)];AWK[q.k]=q.aw;OVX[q.k]=q.ov;CHANT[q.k]=q.ch;CHV[q.k]=[q.cv];STY[q.k]=q.sty;TAG[q.k]=q.tag;SHAPE[q.k]=q.sh;if(q.vol)VOL[q.k]=q.vol;if(q.up)ULP[q.k]=q.up});
+ABIL.joshua=['ASTRAL RIFT',7,(f,en,t)=>{
+ const a=ang(f,t);
+ fxs.push({k:'joshuaRift',x:f.x,y:f.y,t:.62,tot:.62,c:'#6ee7ff'});
+ rings.push({x:f.x,y:f.y,r:BR*.4,max:BR*2.5,c:'#6ee7ff',l:.72});
+ for(let i=-1;i<=1;i++)shoot(f,a+i*.16,2.8,6,{c:'#6ee7ff',r:BR*.42,life:1.15,pierce:1,kb:1.4,sh:'star'});
+}];
 [['denji','power','DEVIL DUO'],['jinwoo','igris','SHADOW ARMY'],['saber','gilgamesh','HEROIC SPIRITS'],['kirito','asuna','BLACK AND WHITE'],['kaneki','touka','GHOUL PAIR'],['ainz','albedo','NAZARICK'],['megumin','darkness','KONOSUBA PARTY'],['rem','emilia','RE:ZERO'],['senku','tsukasa','SCIENCE AND POWER'],['yor','anya','FORGER FAMILY']].forEach(([a,b,n])=>{SYNM[a]={p:b,n};SYNM[b]={p:a,n}});
 const SECT=[...new Set(keys.map(k=>SERIES[k]).filter(Boolean))].sort();
 function poolKeys(s){const l=(!s||s==='all')?keys.slice():keys.filter(k=>SERIES[k]===s);return l.length?l:keys.slice()}
@@ -1505,6 +1538,7 @@ const uiHtml=()=>{const t=(k,l)=>'<button data-act="adm_uiset" data-v="'+k+'"'+(
 /* ---------- MEGA UPDATE: TAG, SURVIVAL, CUP, MASTERY, RIVALS, VOICE, OPTIONS, EDITOR, PRESETS ---------- */
 NH.forEach(q=>{if(q.cmb)CMB[q.k]=q.cmb});
 [['frieza','goku','UNIVERSE RIVALS'],['toji','gojo','SORCERER SLAYER'],['mihawk','zoro','SWORD MASTER'],['law','luffy','ALLIED CAPTAINS'],['rukia','byakuya','KUCHIKI SIBLINGS'],['gohan','mash','POWER CHILDREN'],['guts','thorfinn','WARRIOR SOULS'],['spike','okarun','COOL AND CHAOS']].forEach(([a,b,n])=>{SYNM[a]={p:b,n};SYNM[b]={p:a,n}});
+SYNM.joshua={p:'shinra',n:'STELLAR IGNITION'};SYNM.shinra={p:'joshua',n:'STELLAR IGNITION'};
 ACH.push(['cup1','Series Cup','Win a Series Cup',100,()=>Object.keys(ST.cups||{}).length>=1],['cup5','Cup Collector','Win 5 different Series Cups',250,()=>Object.keys(ST.cups||{}).length>=5],['surv10','Survivor','Reach wave 10 in Survival',150,()=>((ST.surv&&ST.surv.best)||0)>=10],['surv25','Unkillable','Reach wave 25 in Survival',400,()=>((ST.surv&&ST.surv.best)||0)>=25],['mast3','Rank Three','Reach mastery rank 3 with a hero',120,()=>Object.keys(ST.mast||{}).some(k=>mrank(k)>=3)],['mast5','Grandmaster','Reach mastery rank 5 with a hero',400,()=>Object.keys(ST.mast||{}).some(k=>mrank(k)>=5)]);
 /* tag battle */
 function tagInit(){for(const t of[0,1])fighters.filter(f=>f.team===t).slice(1).forEach(f=>{f.dead=true;f.bn=1;f.x=CX;f.y=CY;f.vx=f.vy=0});TGT=[0,0]}
