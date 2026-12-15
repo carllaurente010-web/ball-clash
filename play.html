@@ -1902,7 +1902,7 @@ function sigFx(f,col,s){if(SIGSKIP.has(f.key))return;const p=HFX[f.key]||PSTY[(S
 
 /* ---------- BATCH 1 STORY ANIMATION UPGRADE ---------- */
 /* Visual-only: preserve existing damage, cooldowns, skills, forms and save data. */
-const B1_KEYS=new Set(['luffy','zeno','goku','gojo','naruto','sukuna','saitama','zoro','ichigo']);
+const B1_KEYS=new Set(['luffy','zeno','goku','vegeta','gojo','naruto','sukuna','saitama','zoro','ichigo']);
 const B1_SCENES=[];
 function b1StartScene(f,kind){
  if(!f||!B1_KEYS.has(f.key)||f.dead)return;
@@ -1932,6 +1932,12 @@ function b1DrawScene(s){
   const col=ult?'#ffd93b':'#7fe3ff';ring(R*(.45+p*.65),col,ult?8:5,.8);
   for(let i=0;i<24;i++){const a=i*TAU/24+p*2.8,d=R*(.45+p*.55);ray(a,d*.42,d*(i%3===0?1.5:1.05),i%3?'#fff':col,ult?4:2)}
   for(let i=0;i<8;i++){const a=i*TAU/8-p*3,d=R*(.35+p*.42);cx.fillStyle=i%2?col:'#fff';cx.beginPath();cx.arc(Math.cos(a)*d,Math.sin(a)*d,BR*(.12+.05*(i%3)),0,TAU);cx.fill()}
+ }else if(s.key==='vegeta'){
+  const col=ult?'#a56bff':'#8b5cff';ring(R*(.4+p*.72),col,ult?9:5,.42);
+  for(let i=0;i<13;i++){const a=(i-6)*.105;ray(a,R*(.18+p*.25),R*(.8+p*(ult?1.5:.95)),i%2?'#fff':col,ult?BR*.12:BR*.075)}
+  cx.fillStyle=col;cx.beginPath();cx.moveTo(-R*.22,-R*.18);cx.lineTo(R*(.2+p*.55),-R*.09);cx.lineTo(R*(.2+p*.55),R*.09);cx.lineTo(-R*.22,R*.18);cx.closePath();cx.fill();
+  cx.strokeStyle='#fff';cx.lineWidth=ult?BR*.14:BR*.08;cx.beginPath();cx.moveTo(-R*.35,0);cx.lineTo(R*(.35+p*1.05),0);cx.stroke();
+  if(ult){ring(R*(1.05+p*.35),'#d8c5ff',4,.3);for(let i=0;i<6;i++)ray(i*TAU/6,R*.25,R*1.25,'#c8aaff',BR*.06)}
  }else if(s.key==='gojo'){
   const d=R*(.95-p*.55);cx.fillStyle='rgba(90,130,255,.18)';cx.beginPath();cx.arc(-d*.48,0,R*.48,0,TAU);cx.fill();cx.fillStyle='rgba(255,65,75,.18)';cx.beginPath();cx.arc(d*.48,0,R*.48,0,TAU);cx.fill();
   ring(R*(.72+p*.25),'#55aaff',ult?6:4,.7);ring(R*(.55+p*.18),'#ff526d',ult?6:4,.7);
