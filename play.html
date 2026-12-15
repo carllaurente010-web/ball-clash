@@ -1902,7 +1902,7 @@ function sigFx(f,col,s){if(SIGSKIP.has(f.key))return;const p=HFX[f.key]||PSTY[(S
 
 /* ---------- BATCH 1 STORY ANIMATION UPGRADE ---------- */
 /* Visual-only: preserve existing damage, cooldowns, skills, forms and save data. */
-const B1_KEYS=new Set(['luffy','zeno','goku','vegeta','gojo','naruto','sukuna','saitama','zoro','ichigo','itachi','levi','deku','natsu','eren','tanjiro','rengoku','asta','killua','gon','jotaro','dio','kenshin','yusuke','hisoka','gintoki','rimuru','anos','sasuke','edward']);
+const B1_KEYS=new Set(['luffy','zeno','goku','vegeta','gojo','naruto','sukuna','saitama','zoro','ichigo','itachi','levi','deku','natsu','eren','tanjiro','rengoku','asta','killua','gon','jotaro','dio','kenshin','yusuke','hisoka','gintoki','rimuru','anos','sasuke','edward','shanks','mob','lelouch','meliodas','aizen','madara','bakugo','todoroki','zenitsu','inosuke']);
 const B1_SCENES=[];
 function b1StartScene(f,kind){
  if(!f||!B1_KEYS.has(f.key)||f.dead)return;
@@ -2041,6 +2041,63 @@ function b1DrawScene(s){
   cx.strokeStyle=ult?'#ffd66a':'#c0c8d0';cx.lineWidth=BR*.08;cx.beginPath();cx.arc(0,0,R*(.55+p*.3),0,TAU);cx.stroke();
   cx.beginPath();cx.moveTo(0,-R*.8);for(let i=1;i<6;i++){let a=-Math.PI/2+i*TAU/5;cx.lineTo(Math.cos(a)*R*.8,Math.sin(a)*R*.8)}cx.closePath();cx.stroke();
   for(let i=0;i<5;i++){let x=(i-2)*R*.3;cx.fillStyle=i%2?'#9aa8b8':'#d0c8b0';cx.fillRect(x-BR*.1,-R*(.25+p*.5),BR*.2,R*(.25+p*.5))}
+
+ }else if(s.key==='shanks'){
+  /* Conqueror's Haki: a heavy red-black pressure ring and decisive sword arc. */
+  ring(R*(.45+p*.78),'#ff4a4a',ult?BR*.2:BR*.11,.72);
+  ring(R*(.7+p*.52),'#171018',ult?BR*.13:BR*.07,.72);
+  cx.strokeStyle='#f4f0ff';cx.lineWidth=ult?BR*.2:BR*.12;cx.lineCap='round';cx.beginPath();cx.arc(0,0,R*(.65+p*.32),-.72,.68);cx.stroke();
+  for(let i=0;i<10;i++){let a=i*TAU/10+p*.3;ray(a,R*.4,R*(.85+p*.75),i%2?'#ff6262':'#171018',ult?BR*.1:BR*.06)}
+ }else if(s.key==='mob'){
+  /* Psychic pressure: nested rose-colored rings collapse inward, then burst outward. */
+  for(let i=0;i<5;i++){let q=(p+i*.13)%1;cx.globalAlpha=fade*(.35+q*.5);ring(R*(.18+q*1.1),'#ff9ab0',ult?BR*.13:BR*.08,1)}
+  cx.globalAlpha=fade;cx.fillStyle='rgba(255,154,176,.22)';cx.beginPath();cx.arc(0,0,R*(.16+p*.3),0,TAU);cx.fill();
+  for(let i=0;i<12;i++){let a=i*TAU/12-p*1.4;ray(a,R*.2,R*(.65+p*.8),'#fff0f5',ult?BR*.1:BR*.055)}
+ }else if(s.key==='lelouch'){
+  /* Geass command: a rotating eye sigil with a sharp crimson command pulse. */
+  cx.save();cx.rotate(p*2.2);cx.strokeStyle='#9c63ff';cx.lineWidth=ult?BR*.12:BR*.075;cx.beginPath();cx.arc(0,0,R*(.48+p*.28),0,TAU);cx.stroke();
+  for(let i=0;i<8;i++){let a=i*TAU/8;ray(a,R*.32,R*(.72+p*.35),'#b88aff',BR*.045)}
+  cx.restore();cx.strokeStyle='#ff2a4a';cx.lineWidth=ult?BR*.2:BR*.12;cx.beginPath();cx.ellipse(0,0,R*(.34+p*.15),R*(.16+p*.08),0,0,TAU);cx.stroke();
+  cx.fillStyle='#ff2a4a';cx.beginPath();cx.arc(0,0,R*.09,0,TAU);cx.fill();
+ }else if(s.key==='meliodas'){
+  /* Full Counter: a curved golden return slash reverses into dark hellfire. */
+  cx.save();cx.rotate(Math.PI*(p-.5));cx.strokeStyle='#ffbd55';cx.lineWidth=ult?BR*.2:BR*.12;cx.beginPath();cx.arc(0,0,R*(.65+p*.3),-.95,.95);cx.stroke();
+  cx.strokeStyle='#ff3a3a';cx.lineWidth=ult?BR*.1:BR*.06;cx.beginPath();cx.arc(0,0,R*(.48+p*.25),-.8,.8);cx.stroke();cx.restore();
+  for(let i=0;i<9;i++){let a=i*TAU/9+p*2;ray(a,R*.28,R*(.75+p*.65),i%2?'#ffb040':'#ff3a3a',ult?BR*.1:BR*.055)}
+ }else if(s.key==='aizen'){
+  /* Kyoka Suigetsu: offset mirror rings create a deceptive refracted prism. */
+  for(let i=0;i<3;i++){cx.save();cx.rotate((i-1)*.12+p*(i%2?1:-1));cx.strokeStyle=i===1?'#fff':'#b8a8ff';cx.lineWidth=ult?BR*.13:BR*.075;cx.beginPath();cx.ellipse(0,0,R*(.45+i*.2),R*(.62+i*.12),0,0,TAU);cx.stroke();cx.restore()}
+  cx.strokeStyle='#e8e5ff';cx.lineWidth=BR*.045;for(let i=0;i<4;i++){let a=i*PI/2+p*.35;cx.beginPath();cx.moveTo(Math.cos(a)*R*.2,Math.sin(a)*R*.2);cx.lineTo(Math.cos(a+1.1)*R*(.7+p*.35),Math.sin(a+1.1)*R*(.7+p*.35));cx.stroke()}
+  if(ult){cx.fillStyle='rgba(10,8,28,.38)';cx.beginPath();cx.arc(0,0,R*.3,0,TAU);cx.fill();ring(R*(.95+p*.25),'#fff',BR*.08,.8)}
+ }else if(s.key==='madara'){
+  /* Susanoo and meteor: spectral armor ribs beneath a descending celestial ring. */
+  if(ult){ring(R*(.35+p*.8),'#b46bff',BR*.14,.65);cx.fillStyle='rgba(120,80,220,.2)';cx.beginPath();cx.arc(0,-R*(.35+p*.3),R*(.22+p*.18),0,TAU);cx.fill()}
+  for(let i=0;i<7;i++){let x=(i-3)*BR*.42;cx.strokeStyle=i%2?'#5a8aff':'#b46bff';cx.lineWidth=ult?BR*.13:BR*.08;cx.beginPath();cx.moveTo(x,-R*.15);cx.quadraticCurveTo(x*1.3,-R*.8,x*.65,-R*(.95+p*.18));cx.stroke()}
+  for(let i=0;i<8;i++){let a=i*TAU/8+p*.5;ray(a,R*.35,R*(.75+p*.8),'#c7aaff',ult?BR*.1:BR*.055)}
+ }else if(s.key==='bakugo'){
+  /* Explosion: staggered orange blast blooms and sharp spark fragments. */
+  for(let i=0;i<4;i++){let q=Math.max(0,p-i*.16);cx.globalAlpha=fade*(1-q*.5);ring(R*(.18+q*.9),'#ff8a2a',ult?BR*.18:BR*.12,.85)}
+  cx.globalAlpha=fade;for(let i=0;i<14;i++){let a=i*TAU/14+p*.6;ray(a,R*(.2+p*.2),R*(.65+p*.85),i%2?'#ffd93b':'#ff6a2a',ult?BR*.13:BR*.075)}
+  cx.fillStyle='rgba(255,180,45,.2)';cx.beginPath();cx.arc(0,0,R*(.25+p*.3),0,TAU);cx.fill();
+ }else if(s.key==='todoroki'){
+  /* Half-cold half-hot: the arena splits into an ice fan and a flame fan. */
+  cx.save();cx.beginPath();cx.rect(-R*1.5,-R*1.5,R*1.5,R*3);cx.clip();ring(R*(.45+p*.72),'#7fe3ff',ult?BR*.18:BR*.1,.9);
+  for(let i=0;i<7;i++)ray(-PI*.85+i*.22,R*.25,R*(.7+p*.75),'#dffaff',ult?BR*.1:BR*.06);cx.restore();
+  cx.save();cx.beginPath();cx.rect(0,-R*1.5,R*1.5,R*3);cx.clip();ring(R*(.45+p*.72),'#ff6a6a',ult?BR*.18:BR*.1,.9);
+  for(let i=0;i<7;i++)ray(-PI*.15+i*.22,R*.25,R*(.7+p*.75),'#ffd0a0',ult?BR*.1:BR*.06);cx.restore();
+  ring(R*(.95+p*.22),'#fff',BR*.045,.9);
+ }else if(s.key==='zenitsu'){
+  /* Thunderclap: one concentrated golden dash with branching lightning afterimages. */
+  cx.save();cx.rotate(-.12);cx.strokeStyle='#ffe35a';cx.lineWidth=ult?BR*.24:BR*.15;cx.beginPath();cx.moveTo(-R*.9,R*.22);cx.lineTo(R*(.25+p*.9),-R*.12);cx.stroke();
+  cx.strokeStyle='#fff';cx.lineWidth=BR*.06;cx.beginPath();cx.moveTo(-R*.8,R*.16);cx.lineTo(R*(.3+p*.85),-R*.18);cx.stroke();cx.restore();
+  for(let i=0;i<8;i++){let a=-.65+i*.18;ray(a,R*.28,R*(.7+p*.85),'#ffe35a',ult?BR*.12:BR*.07)}
+  ring(R*(.5+p*.6),'#fff2a0',BR*.04,.4);
+ }else if(s.key==='inosuke'){
+  /* Beast Breathing: twin serrated blades carve crossing wild arcs. */
+  for(let i=0;i<2;i++){cx.save();cx.rotate((i?1:-1)*(.3+p*.35));cx.strokeStyle=i?'#a0a8b8':'#e8edf5';cx.lineWidth=ult?BR*.17:BR*.11;cx.beginPath();cx.arc(0,0,R*(.62+p*.25),i?-.95:PI-.95,i?.75:PI+.75);cx.stroke();
+  cx.strokeStyle='#6a8aff';cx.lineWidth=BR*.045;for(let j=0;j<5;j++){let a=(i?-.8:PI-.8)+j*.32;ray(a,R*.48,R*(.72+p*.4),'#b9caff',BR*.045)}cx.restore()}
+  ring(R*(.45+p*.48),'#a0a8b8',BR*.045,.8);
+
  }
 
  cx.restore();
