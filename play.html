@@ -1902,7 +1902,7 @@ function sigFx(f,col,s){if(SIGSKIP.has(f.key))return;const p=HFX[f.key]||PSTY[(S
 
 /* ---------- BATCH 1 STORY ANIMATION UPGRADE ---------- */
 /* Visual-only: preserve existing damage, cooldowns, skills, forms and save data. */
-const B1_KEYS=new Set(['luffy','zeno','goku','vegeta','gojo','naruto','sukuna','saitama','zoro','ichigo','itachi','levi','deku','natsu','eren','tanjiro','rengoku','asta','killua','gon','jotaro','dio','kenshin','yusuke','hisoka','gintoki','rimuru','anos','sasuke','edward','shanks','mob','lelouch','meliodas','aizen','madara','bakugo','todoroki','zenitsu','inosuke']);
+const B1_KEYS=new Set(['luffy','zeno','goku','vegeta','gojo','naruto','sukuna','saitama','zoro','ichigo','itachi','levi','deku','natsu','eren','tanjiro','rengoku','asta','killua','gon','jotaro','dio','kenshin','yusuke','hisoka','gintoki','rimuru','anos','sasuke','edward','shanks','mob','lelouch','meliodas','aizen','madara','bakugo','todoroki','zenitsu','inosuke','diane','ban','king','gowther','merlin','joshua','denji','power','jinwoo','igris']);
 const B1_SCENES=[];
 function b1StartScene(f,kind){
  if(!f||!B1_KEYS.has(f.key)||f.dead)return;
@@ -2097,6 +2097,57 @@ function b1DrawScene(s){
   for(let i=0;i<2;i++){cx.save();cx.rotate((i?1:-1)*(.3+p*.35));cx.strokeStyle=i?'#a0a8b8':'#e8edf5';cx.lineWidth=ult?BR*.17:BR*.11;cx.beginPath();cx.arc(0,0,R*(.62+p*.25),i?-.95:PI-.95,i?.75:PI+.75);cx.stroke();
   cx.strokeStyle='#6a8aff';cx.lineWidth=BR*.045;for(let j=0;j<5;j++){let a=(i?-.8:PI-.8)+j*.32;ray(a,R*.48,R*(.72+p*.4),'#b9caff',BR*.045)}cx.restore()}
   ring(R*(.45+p*.48),'#a0a8b8',BR*.045,.8);
+
+
+ }else if(s.key==='diane'){
+  /* Gideon: giantess hammer force, broad earth-shock rings and stone fragments. */
+  cx.save();cx.rotate(-.18+p*.12);cx.strokeStyle='#a6e068';cx.lineWidth=ult?BR*.2:BR*.13;cx.beginPath();cx.arc(0,0,R*(.62+p*.3),-.95,.95);cx.stroke();cx.restore();
+  for(let i=0;i<9;i++){let a=i*TAU/9+p*.35;ray(a,R*.28,R*(.78+p*.65),'#d8b060',ult?BR*.12:BR*.07)}
+  for(let i=0;i<7;i++){let a=i*TAU/7+p*1.5,x=Math.cos(a)*R*(.5+p*.35),y=Math.sin(a)*R*(.5+p*.35);cx.fillStyle='#a6a080';cx.save();cx.translate(x,y);cx.rotate(a);cx.fillRect(-BR*.09,-BR*.18,BR*.18,BR*.36);cx.restore()}
+ }else if(s.key==='ban'){
+  /* Snatch: crimson energy threads pull inward, then green immortal regen surges. */
+  for(let i=0;i<8;i++){let a=i*TAU/8+p*1.8;cx.strokeStyle=i%2?'#ff4a4a':'#7dff9a';cx.lineWidth=ult?BR*.12:BR*.07;cx.beginPath();cx.moveTo(Math.cos(a)*R*1.1,Math.sin(a)*R*1.1);cx.quadraticCurveTo(Math.cos(a+1)*R*.2,Math.sin(a+1)*R*.2,0,0);cx.stroke()}
+  ring(R*(.35+p*.55),'#7dff9a',ult?BR*.14:BR*.08,.7);
+  if(ult){for(let i=0;i<6;i++)ray(i*TAU/6,R*.25,R*1.2,'#ff4a4a',BR*.09)}
+ }else if(s.key==='king'){
+  /* Chastiefol: a floating sacred spear blooms into layered green guardian petals. */
+  for(let i=0;i<6;i++){let a=i*TAU/6+p*.8;cx.save();cx.rotate(a);cx.strokeStyle=i%2?'#d8b060':'#7aff9a';cx.lineWidth=ult?BR*.13:BR*.08;cx.beginPath();cx.ellipse(0,-R*.58,R*.16,R*(.3+p*.12),0,0,TAU);cx.stroke();cx.restore()}
+  cx.strokeStyle='#7aff9a';cx.lineWidth=ult?BR*.15:BR*.09;cx.beginPath();cx.moveTo(-R*.75,R*.18);cx.lineTo(R*(.8+p*.2),-R*.5);cx.stroke();
+  for(let i=0;i<10;i++)ray(i*TAU/10,R*.35,R*(.7+p*.65),'#b9ffad',ult?BR*.08:BR*.045);
+ }else if(s.key==='gowther'){
+  /* Invasion: hypnotic rose-pink memory waves and a clean psychic arrow focus. */
+  for(let i=0;i<4;i++){let q=(p+i*.22)%1;cx.globalAlpha=fade*(.3+q*.5);cx.strokeStyle=i%2?'#ff8ab8':'#ff4fd8';cx.lineWidth=ult?BR*.13:BR*.075;cx.beginPath();cx.ellipse(0,0,R*(.35+q*.7),R*(.2+q*.48),0,0,TAU);cx.stroke()}
+  cx.globalAlpha=fade;cx.strokeStyle='#fff';cx.lineWidth=ult?BR*.12:BR*.07;cx.beginPath();cx.moveTo(-R*.65,0);cx.lineTo(R*(.7+p*.3),0);cx.stroke();
+  for(let i=0;i<8;i++)ray(i*TAU/8,R*.2,R*(.55+p*.75),'#ffb4d2',BR*.05);
+ }else if(s.key==='merlin'){
+  /* Infinity magic: layered violet spell geometry and a stable arcane cube. */
+  cx.save();cx.rotate(p*.7);cx.strokeStyle='#b46bff';cx.lineWidth=ult?BR*.12:BR*.07;cx.beginPath();cx.rect(-R*.48,-R*.48,R*.96,R*.96);cx.stroke();cx.beginPath();cx.arc(0,0,R*.66,0,TAU);cx.stroke();for(let i=0;i<6;i++){let a=i*TAU/6;ray(a,R*.38,R*.88,'#e0c0ff',BR*.045)}cx.restore();
+  if(ult){cx.strokeStyle='#fff';cx.lineWidth=BR*.09;cx.strokeRect(-R*.3,-R*.3,R*.6,R*.6);ring(R*(.9+p*.2),'#b46bff',BR*.08,.8)}
+ }else if(s.key==='joshua'){
+  /* Golden Decree: a signature gold command seal with a bright crown-like burst. */
+  ring(R*(.45+p*.55),'#ffd93b',ult?BR*.18:BR*.11,.9);ring(R*(.68+p*.48),'#fff2a0',BR*.045,.85);
+  for(let i=0;i<10;i++){let a=-PI/2+i*TAU/10;ray(a,R*.3,R*(.78+p*.55),i%2?'#fff':'#ffd93b',ult?BR*.12:BR*.07)}
+  cx.save();cx.rotate(-p*.35);cx.strokeStyle='#ffd93b';cx.lineWidth=ult?BR*.13:BR*.08;cx.beginPath();cx.moveTo(-R*.42,R*.2);cx.lineTo(-R*.2,-R*.35);cx.lineTo(0,-R*.08);cx.lineTo(R*.2,-R*.35);cx.lineTo(R*.42,R*.2);cx.stroke();cx.restore();
+ }else if(s.key==='denji'){
+  /* Chainsaw Frenzy: spinning serrated orange-red saw arcs and sparks. */
+  for(let i=0;i<2;i++){cx.save();cx.rotate((i?1:-1)*(p*2+.35));cx.strokeStyle=i?'#ffb04a':'#ff4a2a';cx.lineWidth=ult?BR*.18:BR*.11;cx.beginPath();cx.arc(0,0,R*(.58+i*.16),-.85,.85);cx.stroke();for(let j=0;j<9;j++){let a=-.8+j*.2;ray(a,R*(.55+i*.16),R*(.68+i*.16),'#ffe4a0',BR*.045)}cx.restore()}
+  for(let i=0;i<12;i++){let a=i*TAU/12+p*2;ray(a,R*.35,R*(.65+p*.7),'#ff6a2a',ult?BR*.1:BR*.055)}
+ }else if(s.key==='power'){
+  /* Blood Fiend: crimson spears fan outward and a hammer-like blood mass forms. */
+  for(let i=0;i<7;i++){let a=-.8+i*.26;cx.strokeStyle=i%2?'#ff9a9a':'#ff2a4a';cx.lineWidth=ult?BR*.14:BR*.09;cx.beginPath();cx.moveTo(-R*.25,0);cx.lineTo(Math.cos(a)*R*(.9+p*.5),Math.sin(a)*R*(.9+p*.5));cx.stroke()}
+  cx.fillStyle='rgba(255,42,74,.28)';cx.beginPath();cx.arc(R*.2,0,R*(.22+p*.2),0,TAU);cx.fill();
+  if(ult){ring(R*(.82+p*.25),'#ff2a4a',BR*.12,.75);for(let i=0;i<8;i++)ray(i*TAU/8,R*.3,R*1.1,'#ff9a9a',BR*.08)}
+ }else if(s.key==='jinwoo'){
+  /* Shadow Monarch: dark extraction pool, violet monarch crown and rising shadows. */
+  cx.fillStyle='rgba(22,8,48,.42)';cx.beginPath();cx.ellipse(0,0,R*(.5+p*.22),R*(.28+p*.12),0,0,TAU);cx.fill();
+  for(let i=0;i<8;i++){let a=i*TAU/8+p*.55;cx.strokeStyle=i%2?'#7a2aff':'#b46bff';cx.lineWidth=ult?BR*.16:BR*.1;cx.beginPath();cx.moveTo(Math.cos(a)*R*.3,Math.sin(a)*R*.3);cx.quadraticCurveTo(Math.cos(a+.2)*R*.8,Math.sin(a+.2)*R*.8,Math.cos(a)*R*(.95+p*.25),Math.sin(a)*R*(.95+p*.25));cx.stroke()}
+  cx.strokeStyle='#b46bff';cx.lineWidth=BR*.08;cx.beginPath();cx.moveTo(-R*.38,-R*.25);cx.lineTo(-R*.18,-R*.65);cx.lineTo(0,-R*.3);cx.lineTo(R*.18,-R*.65);cx.lineTo(R*.38,-R*.25);cx.stroke();
+  if(ult)ring(R*(.95+p*.25),'#7a2aff',BR*.1,.8);
+ }else if(s.key==='igris'){
+  /* Blood-Red Commander: knightly crimson blade sweeps and armored red pulses. */
+  cx.save();cx.rotate(-.2+p*.2);cx.strokeStyle='#c01020';cx.lineWidth=ult?BR*.2:BR*.13;cx.beginPath();cx.arc(0,0,R*(.62+p*.25),-.9,.9);cx.stroke();cx.restore();
+  for(let i=0;i<6;i++){let a=i*TAU/6+p*.3;ray(a,R*.35,R*(.8+p*.65),i%2?'#ff2a2a':'#8b1020',ult?BR*.11:BR*.06)}
+  cx.strokeStyle='#ff6a6a';cx.lineWidth=BR*.055;cx.beginPath();cx.moveTo(-R*.48,0);cx.lineTo(R*(.75+p*.2),0);cx.stroke();
 
  }
 
