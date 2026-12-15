@@ -1906,7 +1906,7 @@ const B1_KEYS=new Set(['luffy','zeno','goku','vegeta','gojo','naruto','sukuna','
 const B1_SCENES=[];
 function b1StartScene(f,kind){
  if(!f||!B1_KEYS.has(f.key)||f.dead)return;
- if(B1_SCENES.length>=24)B1_SCENES.shift();
+ if(B1_SCENES.length>=12)B1_SCENES.shift();
  const en=enemies(f),t=en.length?nearest(f,en):null;
  B1_SCENES.push({key:f.key,kind,x:f.x,y:f.y,angle:t?Math.atan2(t.y-f.y,t.x-f.x):0,born:clock,life:kind==='ult'?1.35:.82});
 }
