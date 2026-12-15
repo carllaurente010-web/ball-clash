@@ -1902,7 +1902,7 @@ function sigFx(f,col,s){if(SIGSKIP.has(f.key))return;const p=HFX[f.key]||PSTY[(S
 
 /* ---------- BATCH 1 STORY ANIMATION UPGRADE ---------- */
 /* Visual-only: preserve existing damage, cooldowns, skills, forms and save data. */
-const B1_KEYS=new Set(['luffy','zeno','goku','vegeta','gojo','naruto','sukuna','saitama','zoro','ichigo','itachi','levi','deku','natsu','eren','tanjiro','rengoku','asta','killua','gon','jotaro','dio','kenshin','yusuke','hisoka','gintoki','rimuru','anos','sasuke','edward','shanks','mob','lelouch','meliodas','aizen','madara','bakugo','todoroki','zenitsu','inosuke','diane','ban','king','gowther','merlin','joshua','denji','power','jinwoo','igris']);
+const B1_KEYS=new Set(['luffy','zeno','goku','vegeta','gojo','naruto','sukuna','saitama','zoro','ichigo','itachi','levi','deku','natsu','eren','tanjiro','rengoku','asta','killua','gon','jotaro','dio','kenshin','yusuke','hisoka','gintoki','rimuru','anos','sasuke','edward','shanks','mob','lelouch','meliodas','aizen','madara','bakugo','todoroki','zenitsu','inosuke','diane','ban','king','gowther','merlin','joshua','denji','power','jinwoo','igris','saber','gilgamesh','kirito','asuna','kaneki','touka','ainz','albedo','megumin','darkness']);;
 const B1_SCENES=[];
 function b1StartScene(f,kind){
  if(!f||!B1_KEYS.has(f.key)||f.dead)return;
@@ -2148,6 +2148,50 @@ function b1DrawScene(s){
   cx.save();cx.rotate(-.2+p*.2);cx.strokeStyle='#c01020';cx.lineWidth=ult?BR*.2:BR*.13;cx.beginPath();cx.arc(0,0,R*(.62+p*.25),-.9,.9);cx.stroke();cx.restore();
   for(let i=0;i<6;i++){let a=i*TAU/6+p*.3;ray(a,R*.35,R*(.8+p*.65),i%2?'#ff2a2a':'#8b1020',ult?BR*.11:BR*.06)}
   cx.strokeStyle='#ff6a6a';cx.lineWidth=BR*.055;cx.beginPath();cx.moveTo(-R*.48,0);cx.lineTo(R*(.75+p*.2),0);cx.stroke();
+
+
+ }else if(s.key==='saber'){
+  /* Invisible Air compresses wind before Excalibur's golden beam. */
+  cx.save();cx.rotate(-.28+p*.16);cx.strokeStyle='#d9f4ff';cx.lineWidth=ult?BR*.2:BR*.11;cx.beginPath();cx.moveTo(-R*.8,R*.22);cx.quadraticCurveTo(0,-R*(.25+p*.15),R*(.9+p*.35),-R*.08);cx.stroke();cx.restore();
+  for(let i=0;i<7;i++)ray(-.55+i*.17,R*.3,R*(.8+p*.55),'#c8efff',ult?BR*.09:BR*.05);
+  if(ult){cx.fillStyle='rgba(255,235,120,.18)';cx.fillRect(-R*.12,-R*1.1,R*.24,R*2.2);cx.strokeStyle='#fff3a0';cx.lineWidth=BR*.14;cx.beginPath();cx.moveTo(0,-R*1.1);cx.lineTo(0,R*1.1);cx.stroke();ring(R*(.95+p*.25),'#ffd93b',BR*.1,.85)}
+ }else if(s.key==='gilgamesh'){
+  /* Gate of Babylon portals launch golden noble phantasms. */
+  for(let i=0;i<6;i++){let a=i*TAU/6+p*.18,x=Math.cos(a)*R*.62,y=Math.sin(a)*R*.62;cx.strokeStyle='#ffd93b';cx.lineWidth=BR*.07;cx.beginPath();cx.ellipse(x,y,R*.16,R*.25,a,0,TAU);cx.stroke();let ex=x+Math.cos(a)*R*(.48+p*.35),ey=y+Math.sin(a)*R*(.48+p*.35);cx.strokeStyle='#fff0a0';cx.lineWidth=ult?BR*.12:BR*.07;cx.beginPath();cx.moveTo(x,y);cx.lineTo(ex,ey);cx.stroke()}
+  if(ult){for(let i=0;i<12;i++)ray(i*TAU/12+p*.3,R*.25,R*1.2,'#ffd93b',BR*.07);ring(R*(.82+p*.25),'#ffb52e',BR*.1,.8)}
+ }else if(s.key==='kirito'){
+  /* Starburst Stream: eight alternating twin-blade cross cuts. */
+  for(let i=0;i<8;i++){let a=i*TAU/8+p*1.25;cx.save();cx.rotate(a);cx.strokeStyle=i%2?'#e9faff':'#69dfff';cx.lineWidth=ult?BR*.15:BR*.09;cx.beginPath();cx.moveTo(-R*.12,-R*.18);cx.lineTo(R*(.55+p*.35),-R*(.72+p*.12));cx.stroke();cx.restore()}
+  cx.save();cx.rotate(p*1.8);cx.strokeStyle='#fff';cx.lineWidth=BR*.05;cx.beginPath();cx.arc(0,0,R*.58,-.6,.6);cx.stroke();cx.restore();if(ult)ring(R*(.9+p*.25),'#7fe3ff',BR*.1,.8)
+ }else if(s.key==='asuna'){
+  /* Flashing Penetrator: fast rose-gold thrust afterimages. */
+  for(let i=0;i<5;i++){let q=i*.13;cx.globalAlpha=fade*(1-i*.15);cx.strokeStyle=i%2?'#fff0ef':'#ff8a9a';cx.lineWidth=ult?BR*.16:BR*.09;cx.beginPath();cx.moveTo(-R*(.85-q),R*(.3-q*.2));cx.lineTo(R*(.95-q),-R*(.32-q*.15));cx.stroke()}
+  cx.globalAlpha=fade;for(let i=0;i<8;i++)ray(-.5+i*.14,R*.38,R*(.8+p*.5),'#ffd5dc',BR*.045);if(ult){cx.strokeStyle='#fff';cx.lineWidth=BR*.12;cx.beginPath();cx.moveTo(-R*.7,0);cx.lineTo(R*1.1,0);cx.stroke();ring(R*(.75+p*.35),'#ff9aab',BR*.09,.8)}
+ }else if(s.key==='kaneki'){
+  /* Rinkaku kagune: four hooked crimson-black tendrils. */
+  for(let i=0;i<4;i++){let side=i%2?1:-1,idx=Math.floor(i/2);cx.strokeStyle=i%2?'#ff3155':'#7e1028';cx.lineWidth=ult?BR*.16:BR*.1;cx.beginPath();cx.moveTo(-side*R*.25,-R*.18);cx.bezierCurveTo(side*R*(.9+p*.25),-R*.85,side*R*(1.05+p*.2),R*.65,side*R*(.25+idx*.25),R*.5);cx.stroke();cx.beginPath();cx.moveTo(side*R*(.25+idx*.25),R*.5);cx.lineTo(side*R*(.55+idx*.3),R*(.25+p*.35));cx.stroke()}
+  ring(R*(.38+p*.45),'#ff1a3a',BR*.06,.6);if(ult)for(let i=0;i<8;i++)ray(i*TAU/8,R*.3,R*1.15,'#a00028',BR*.08)
+ }else if(s.key==='touka'){
+  /* Ukaku crystal wings fan out and scatter violet shards. */
+  for(let side of [-1,1]){cx.save();cx.scale(side,1);cx.strokeStyle='#a98aff';cx.lineWidth=BR*.07;cx.beginPath();cx.moveTo(0,0);cx.quadraticCurveTo(R*.25,-R*.7,R*.85,-R*.5);cx.quadraticCurveTo(R*.55,R*.05,R*.12,R*.42);cx.stroke();for(let i=0;i<5;i++){let y=-.48+i*.19;cx.beginPath();cx.moveTo(R*.18,R*y);cx.lineTo(R*(.9+p*.2),R*(y-.12));cx.stroke()}cx.restore()}
+  for(let i=0;i<9;i++)ray(-.9+i*.22,R*.42,R*(.85+p*.55),'#c8aaff',ult?BR*.08:BR*.045);if(ult)ring(R*(.9+p*.2),'#7a5aff',BR*.1,.75)
+ }else if(s.key==='ainz'){
+  /* Necromantic clock sigils surround the crimson death pulse. */
+  cx.save();cx.rotate(-p*.35);cx.strokeStyle='#8c5bdb';cx.lineWidth=BR*.06;cx.beginPath();cx.arc(0,0,R*.72,0,TAU);cx.stroke();for(let i=0;i<12;i++)ray(i*TAU/12,R*.58,R*.78,'#c6a4ff',BR*.045);cx.restore();
+  ring(R*(.3+p*.62),'#ff2a6a',ult?BR*.16:BR*.09,.8);if(ult){cx.strokeStyle='#ff315f';cx.lineWidth=BR*.1;cx.beginPath();cx.arc(0,0,R*1.05,0,TAU);cx.stroke();for(let i=0;i<6;i++)ray(i*TAU/6,R*.2,R*1.15,'#7a2aff',BR*.09)}
+ }else if(s.key==='albedo'){
+  /* Valkyrie wings guard a heavy crimson axe sweep. */
+  for(let side of [-1,1]){cx.save();cx.scale(side,1);cx.strokeStyle='#f4efff';cx.lineWidth=ult?BR*.17:BR*.1;cx.beginPath();cx.moveTo(0,R*.15);cx.bezierCurveTo(R*.15,-R*.65,R*.75,-R*.95,R*.95,-R*.35);cx.stroke();for(let i=0;i<4;i++)ray(-.9+i*.2,R*.35,R*(.7+p*.3),'#fff',BR*.045);cx.restore()}
+  cx.save();cx.rotate(-.3+p*.16);cx.strokeStyle='#ff4a78';cx.lineWidth=ult?BR*.22:BR*.13;cx.beginPath();cx.arc(0,0,R*(.58+p*.3),-.85,.85);cx.stroke();cx.restore();if(ult)ring(R*(.9+p*.25),'#ff2a6a',BR*.11,.8)
+ }else if(s.key==='megumin'){
+  /* Explosion magic: one expanding blast core with layered shock rings. */
+  cx.fillStyle='rgba(255,90,20,.2)';cx.beginPath();cx.arc(0,0,R*(.25+p*.48),0,TAU);cx.fill();
+  for(let i=0;i<3;i++){let q=(p+i*.2)%1;cx.globalAlpha=fade*(1-q*.45);cx.strokeStyle=i===1?'#ffd93b':i===2?'#fff1b0':'#ff542e';cx.lineWidth=ult?BR*.17:BR*.1;cx.beginPath();cx.arc(0,0,R*(.22+q*.95),0,TAU);cx.stroke()}
+  cx.globalAlpha=fade;for(let i=0;i<14;i++)ray(i*TAU/14,R*.3,R*(.9+p*.65),i%2?'#ffd93b':'#ff6a2a',ult?BR*.11:BR*.06);if(ult){cx.fillStyle='rgba(255,210,80,.16)';cx.beginPath();cx.arc(0,0,R*.8,0,TAU);cx.fill();ring(R*1.18,'#fff2a0',BR*.13,.9)}
+ }else if(s.key==='darkness'){
+  /* Crusader stance: layered steel guard arcs and a golden shield pulse. */
+  for(let i=0;i<3;i++){cx.save();cx.rotate((i-1)*.16);cx.strokeStyle=i===1?'#fff':'#b9c8df';cx.lineWidth=ult?BR*.18:BR*.12;cx.beginPath();cx.arc(0,0,R*(.58+i*.15),-.82,.82);cx.stroke();cx.restore()}
+  cx.strokeStyle='#d8e5f5';cx.lineWidth=ult?BR*.16:BR*.09;cx.beginPath();cx.moveTo(-R*.72,0);cx.lineTo(R*.72,0);cx.stroke();ring(R*(.4+p*.55),'#ffd93b',ult?BR*.14:BR*.08,.75);if(ult)for(let i=0;i<8;i++)ray(i*TAU/8,R*.35,R*1.05,'#fff',BR*.07)
 
  }
 
